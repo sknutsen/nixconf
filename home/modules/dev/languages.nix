@@ -6,6 +6,7 @@
 }: {
   home.packages = with pkgs; [
     go
+    nodejs
     zig
   ];
 }

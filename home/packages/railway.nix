@@ -5,6 +5,7 @@
   pkg-config,
   makeBinaryWrapper,
   openssl,
+  nodejs,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "railway";
@@ -34,7 +35,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall = ''
     wrapProgram $out/bin/railway \
-      --set RAILWAY_NO_AUTO_UPDATE true
+      --set RAILWAY_NO_AUTO_UPDATE true \
+      --prefix PATH : ${lib.makeBinPath [nodejs]}
   '';
 
   meta = {
