@@ -46,6 +46,14 @@ in {
 
   # Enable networking
   networking.networkmanager.enable = true;
+  # tailscaled owns this interface.
+  networking.networkmanager.unmanaged = [ "interface-name:tailscale0" ];
+
+  # Headscale login server: https://headscale.lab.zdk.no (~/code/network).
+  services.tailscale = {
+    enable = true;
+    openFirewall = true;
+  };
 
   # Bluetooth
   hardware = {
