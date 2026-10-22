@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "agent-kit": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792683643,
+        "narHash": "sha256-D14S61FUsAuq8w7dkA5MdRhrlh8BYzbO+UiM1ULGJtQ=",
+        "owner": "sknutsen",
+        "repo": "agent-kit",
+        "rev": "bf51d312ab4cff482d8bd65fb756846a19c0d28a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sknutsen",
+        "repo": "agent-kit",
+        "type": "github"
+      }
+    },
     "aquamarine": {
       "inputs": {
         "hyprutils": [
@@ -704,6 +724,7 @@
     },
     "root": {
       "inputs": {
+        "agent-kit": "agent-kit",
         "darwin": "darwin",
         "dotfiles": "dotfiles",
         "fish-foreign-env": "fish-foreign-env",

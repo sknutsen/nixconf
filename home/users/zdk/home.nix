@@ -24,6 +24,7 @@ in {
     [
       inputs.nvf.homeManagerModules.default
       inputs.pi-config.homeModules.default
+      inputs.agent-kit.homeModules.default
 
       ../../modules/dev
       ../../modules/nvim
@@ -181,6 +182,7 @@ in {
 
   programs = {
     pi-user-config.enable = true;
+    agent-kit.enable = true;
 
     direnv = {
       enable = true;

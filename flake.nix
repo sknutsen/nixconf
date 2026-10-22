@@ -51,6 +51,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    agent-kit = {
+      url = "github:sknutsen/agent-kit";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Non-flakes
     theme-bobthefish.url = "github:oh-my-fish/theme-bobthefish/e3b4d4eafc23516e35f162686f08a42edf844e40";
     theme-bobthefish.flake = false;
