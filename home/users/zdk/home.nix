@@ -23,6 +23,7 @@ in {
   imports =
     [
       inputs.nvf.homeManagerModules.default
+      inputs.pi-config.homeModules.default
 
       ../../modules/dev
       ../../modules/nvim
@@ -179,6 +180,8 @@ in {
   };
 
   programs = {
+    pi-user-config.enable = true;
+
     direnv = {
       enable = true;
     };
