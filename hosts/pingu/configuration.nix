@@ -7,27 +7,7 @@
   lib,
   pkgs,
   ...
-}: let
-  dotnet-combined = (with pkgs.dotnetCorePackages;
-    combinePackages [
-      sdk_10_0
-    ]).overrideAttrs (finalAttrs: previousAttrs: {
-    # This is needed to install workload in $HOME
-    # https://discourse.nixos.org/t/dotnet-maui-workload/20370/2
-
-    postBuild =
-      (previousAttrs.postBuild or '''')
-      + ''
-
-        for i in $out/sdk/*
-        do
-          i=$(basename $i)
-          mkdir -p $out/metadata/workloads/''${i/-*}
-          touch $out/metadata/workloads/''${i/-*}/userlocal
-        done
-      '';
-  });
-in {
+}: {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
@@ -35,6 +15,7 @@ in {
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 8;
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "pingu"; # Define your hostname.
@@ -47,7 +28,7 @@ in {
   # Enable networking
   networking.networkmanager.enable = true;
   # tailscaled owns this interface.
-  networking.networkmanager.unmanaged = [ "interface-name:tailscale0" ];
+  networking.networkmanager.unmanaged = ["interface-name:tailscale0"];
 
   # Headscale login server: https://headscale.lab.zdk.no (~/code/network).
   services.tailscale = {
@@ -269,7 +250,6 @@ in {
 
   environment = {
     sessionVariables = {
-      DOTNET_ROOT = "${dotnet-combined}";
       STEAM_EXTRA_COMPAT_TOOLS_PATHS = "\${HOME}/.steam/root/compatibilitytools.d";
     };
 
@@ -336,12 +316,6 @@ in {
 
       cursor-cli
 
-      dotnet-combined
-      icu
-      mono
-      msbuild
-
-      jetbrains.rider
       jetbrains.rust-rover
     ];
   };

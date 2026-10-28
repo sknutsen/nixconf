@@ -60,11 +60,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792667976,
-        "narHash": "sha256-qlW9xfM0TFDIU6wGTXfTZ2xSgvgOlV89YHdvfjQ+e0Q=",
+        "lastModified": 1792737899,
+        "narHash": "sha256-P0/GhewcEQmAbzq3QunNWY2jLJaYH9F6c/5dEM/jQ4M=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "38cf0abb072c30fff68da0e3f516fc8a7cfb8fc0",
+        "rev": "bb0b90dbd54e207100de72b5dcbe3188c98a4b69",
         "type": "github"
       },
       "original": {
@@ -179,11 +179,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792668857,
-        "narHash": "sha256-chUrnAqBhBLvXBUsLFxFYBIl8c0GWp06wdjmAMS8l+U=",
+        "lastModified": 1792767099,
+        "narHash": "sha256-6UQ90BolIS64i2eknFafMJAMWr22n0OR15Vjgg1qan4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "cb7de2c7e589afe7531d4832c71ad4df144624ea",
+        "rev": "fdb7862b3d65a76e226ee2b433fb5680faec1be6",
         "type": "github"
       },
       "original": {
@@ -289,11 +289,11 @@
         "xdph": "xdph"
       },
       "locked": {
-        "lastModified": 1792676046,
-        "narHash": "sha256-zBwfjt96i9gHg43RDSyo9yOYtsAwFpFsrxnJ1MoUh0M=",
+        "lastModified": 1792762490,
+        "narHash": "sha256-HZEfZyYgEO13AWfwTKrfEtxoGxO4dMT3ydbiFZHS6Ks=",
         "owner": "hyprwm",
         "repo": "Hyprland",
-        "rev": "5a97e150ac62001de66d0b902fe0ddc3c8f61011",
+        "rev": "171c93933f08cf8655a3d576f0b934d6279255fa",
         "type": "github"
       },
       "original": {
@@ -462,11 +462,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792422421,
-        "narHash": "sha256-PPFSrljjMij4EkXf5fDvKGwZZvVUlets3s1GpvJovr0=",
+        "lastModified": 1792673440,
+        "narHash": "sha256-7l2+xIZ7IU9r4h9ngSrGH7oQs8XZj0NR0V+96wkN8zk=",
         "owner": "hyprwm",
         "repo": "hyprutils",
-        "rev": "b6e5781af3716d2d401cfbee47fc2e961d479ccb",
+        "rev": "0d13d5a624eb093b600d1b2cbe448fb613c86424",
         "type": "github"
       },
       "original": {
@@ -666,11 +666,11 @@
         "pi": "pi"
       },
       "locked": {
-        "lastModified": 1792679834,
-        "narHash": "sha256-k2KvfnLLqua3K7tP3VEX5WWUNDkunxMQNavZuhI+7Ws=",
+        "lastModified": 1792683015,
+        "narHash": "sha256-UXpwcmg4O/vhObQZlLe/bKFtUiCMRCR5t9UsSA4L954=",
         "owner": "sknutsen",
         "repo": "pi",
-        "rev": "595d9159ac42e9d5e2a24e4da74e02070b0c8d01",
+        "rev": "777d246feacbc66834675424c9d6a49d6ebc8b1a",
         "type": "github"
       },
       "original": {
@@ -709,11 +709,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787994703,
-        "narHash": "sha256-6SUZyyALo19heYPa/Xmu2H4zV+wvdfVX4fTcqbgHRnI=",
+        "lastModified": 1792651682,
+        "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
         "ref": "refs/heads/master",
-        "rev": "2d3b3e9c70ef380dff751b61d334dc88df016c29",
-        "revCount": 856,
+        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
+        "revCount": 879,
         "type": "git",
         "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
       },
@@ -854,11 +854,11 @@
         "quickshell": "quickshell"
       },
       "locked": {
-        "lastModified": 1789201409,
-        "narHash": "sha256-SB9h3memzvTkoE+Tk2uMNfurUE5GGhIMigCoh6tAW3o=",
+        "lastModified": 1792768409,
+        "narHash": "sha256-VbnijCa8wwvOo1C4prQNt7UHPK22oH1ER2FXTYlw93g=",
         "owner": "sknutsen",
         "repo": "zdesktop",
-        "rev": "5dda33828dbc14440e48ba6d05915905ba63b75b",
+        "rev": "ee0395a589987f5ac30f10d3bfa8296713f9ae54",
         "type": "github"
       },
       "original": {

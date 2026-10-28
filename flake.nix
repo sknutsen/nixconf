@@ -94,6 +94,14 @@
               });
             })
           ];
+        # HandBrake's ffmpeg patch set is for 8.1.2. ffmpeg_8 in this
+        # nixpkgs is 8.1.3, and A15-lavc-pgssubdec no longer applies.
+        handbrake = prev.handbrake.override {
+          ffmpeg_8-full = prev.ffmpeg_8-full.override {
+            version = "8.1.2";
+            hash = "sha256-wJ3c8VVo/tK84K7bKYs/UWcln4mSO+tf/w5NLNjKhiI=";
+          };
+        };
         # nixpkgs-unstable is still on 5.30.4; pin the latest GitHub release.
         railway = final.callPackage ./home/packages/railway.nix {};
       })
