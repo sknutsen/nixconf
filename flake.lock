@@ -735,7 +735,6 @@
         "nixpkgs": "nixpkgs_2",
         "nvf": "nvf",
         "pi-config": "pi-config",
-        "t3code": "t3code",
         "theme-bobthefish": "theme-bobthefish",
         "zdesktop": "zdesktop",
         "zen-browser": "zen-browser"
@@ -753,26 +752,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default-linux",
-        "type": "github"
-      }
-    },
-    "t3code": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1783325284,
-        "narHash": "sha256-YUiMHt+gCxVa7jQnIOGtqOoQo2vmgepxxCNWCWqkwYI=",
-        "owner": "rodeyseijkens",
-        "repo": "t3code-nix",
-        "rev": "282897a8ede209a6b989c9c8c75157d079525590",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rodeyseijkens",
-        "repo": "t3code-nix",
         "type": "github"
       }
     },

@@ -27,9 +27,10 @@ in {
         handbrake
         thunderbird
         yaak
-
-        # Upstream t3code-nix sets `pkgs = pkgs` on the drv, which breaks evaluation.
-        (callPackage ../../packages/t3code.nix {})
+        (t3code.override {
+          enableCursorCli = true;
+          enableJujutsu = true;
+        })
       ]
       ++ lib.optionals (!zdesktopStyling) [
         nwg-look
