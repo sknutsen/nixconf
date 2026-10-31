@@ -22,8 +22,8 @@ in {
   home = {
     packages = with pkgs;
       [
-        _1password-gui
         gimp3
+        wowup-cf
         handbrake
         thunderbird
         yaak

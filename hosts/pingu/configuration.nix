@@ -289,7 +289,6 @@
       xdg-utils
 
       # Hyprland
-      ags # desktop overview
       btop
       brightnessctl # for brightness control
       cliphist
