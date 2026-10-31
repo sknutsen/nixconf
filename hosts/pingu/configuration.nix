@@ -341,6 +341,27 @@
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
+  # Kingston SFYRD2000G. The WD Black (nvme0) is the system disk and is not part of this.
+  fileSystems."/mnt/bulk" = {
+    device = "/dev/disk/by-uuid/17e772a0-4531-4f1a-9fda-bd65fed99361";
+    fsType = "ext4";
+    options = ["noatime"];
+  };
+
+  fileSystems."/home/zdk/.local/share/Steam" = {
+    device = "/mnt/bulk/Steam";
+    fsType = "none";
+    options = ["bind"];
+    depends = ["/mnt/bulk"];
+  };
+
+  fileSystems."/home/zdk/Games" = {
+    device = "/mnt/bulk/Games";
+    fsType = "none";
+    options = ["bind"];
+    depends = ["/mnt/bulk"];
+  };
+
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken. It‘s perfectly fine and recommended to leave
