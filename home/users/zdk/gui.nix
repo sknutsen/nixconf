@@ -13,11 +13,27 @@
 in {
   imports = [
     ../../modules/browser
+    inputs.helium-browser.homeModules.default
     ../../modules/comms
     (import ../../modules/desktop {inherit inputs lib pkgs;})
     ../../modules/media
     ../../modules/terminal
   ];
+
+  # Helium ships Ubuntu's libvulkan, which never looks in /run/opengl-driver.
+  # Dawn then reports WebGPU as enabled and requestAdapter() returns nothing.
+  # Nixpkgs' loader finds RADV/ANV, and WebGPU on this Chromium only comes up
+  # when the Vulkan feature is on. Same loader swap Nixpkgs uses for Chromium.
+  programs.helium = {
+    package = inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      postInstall =
+        old.postInstall or ""
+        + ''
+          ln -sfn ${lib.getLib pkgs.vulkan-loader}/lib/libvulkan.so.1 "$out/opt/helium/libvulkan.so.1"
+        '';
+    });
+    flags = [ "--enable-features=Vulkan" ];
+  };
 
   home = {
     packages = with pkgs;

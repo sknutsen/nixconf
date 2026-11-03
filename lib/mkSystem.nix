@@ -38,7 +38,16 @@ in
       {nixpkgs.overlays = overlays;}
 
       # Allow unfree packages.
-      {nixpkgs.config.allowUnfree = true;}
+      # TODO: remove the gtk+ handler once upstream no longer needs gtk2.
+      # Lutris's 32-bit FHS env still links it for Wine and older games, and
+      # nixpkgs marks gtk+ broken ahead of the 27.05 removal:
+      # https://github.com/NixOS/nixpkgs/issues/410814
+      {
+        nixpkgs.config = {
+          allowUnfree = true;
+          problems.handlers."gtk+".broken = "warn";
+        };
+      }
 
       # Bring in WSL if this is a WSL build
       (

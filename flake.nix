@@ -36,6 +36,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Linux .deb repackage. Not in nixpkgs yet; no Darwin build.
+    helium-browser = {
+      url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     zdesktop = {
       url = "github:sknutsen/zdesktop";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -89,6 +95,18 @@
               });
             })
           ];
+        # nixpkgs #581089 (142808aff, 2026-11-02). wasm-pack 0.15.1 honors
+        # CARGO_BUILD_TARGET, so Yaak's wasm crates build for the host and
+        # emit no .wasm. Remove once this pin is newer than that commit.
+        yaak = prev.yaak.overrideAttrs (old: {
+          postPatch =
+            old.postPatch
+            or ""
+            + ''
+              substituteInPlace crates/yaak-templates/build-wasm.cjs crates/yaak-wasm/build-wasm.cjs \
+                --replace-fail 'execSync("wasm-pack build' 'execSync("CARGO_BUILD_TARGET=wasm32-unknown-unknown wasm-pack build'
+            '';
+        });
         # HandBrake's ffmpeg patch set is for 8.1.2. ffmpeg_8 in this
         # nixpkgs is 8.1.3, and A15-lavc-pgssubdec no longer applies.
         handbrake = prev.handbrake.override {
