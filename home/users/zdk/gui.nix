@@ -39,6 +39,7 @@ in {
     packages = with pkgs;
       [
         gimp3
+        tradeskillmaster
         wowup-cf
         handbrake
         thunderbird
