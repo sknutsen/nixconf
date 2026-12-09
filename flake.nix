@@ -117,6 +117,11 @@
         };
         # nixpkgs-unstable is still on 5.30.4; pin the latest GitHub release.
         railway = final.callPackage ./home/packages/railway.nix {};
+      }
+      // prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
+        # Official Linux desktop app. The Lutris Wine build still calls the
+        # retired /v2 API and stays on "connecting" after login.
+        tradeskillmaster = final.callPackage ./home/packages/tradeskillmaster.nix {};
       })
     ];
 
