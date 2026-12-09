@@ -6,6 +6,7 @@
   makeBinaryWrapper,
   openssl,
   nodejs,
+  sqlite,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "railway";
@@ -25,7 +26,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     makeBinaryWrapper
   ];
 
-  buildInputs = [openssl];
+  # cargo-setup-hook sets LIBSQLITE3_SYS_USE_PKG_CONFIG, so rusqlite's
+  # bundled feature still links the system library.
+  buildInputs = [
+    openssl
+    sqlite
+  ];
 
   env.OPENSSL_NO_VENDOR = 1;
 

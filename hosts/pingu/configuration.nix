@@ -159,6 +159,11 @@
     };
   };
 
+  # The user Syncthing (Home Manager) already listens on 37547. Forcing it
+  # onto 8384 takes the system service's GUI port, so that unit crash-loops
+  # and the switch aborts.
+  home-manager.users.zdk.services.syncthing.guiAddress = lib.mkForce "127.0.0.1:37547";
+
   # FONTS
   fonts.packages = with pkgs; [
     noto-fonts

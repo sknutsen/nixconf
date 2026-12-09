@@ -102,7 +102,8 @@ in {
       ".config/kvantum" = lib.mkIf (linuxDesktop && !zdesktopStyling) {
         source = "${inputs.dotfiles}/kvantum";
       };
-      ".config/lazydocker".source = "${inputs.dotfiles}/lazydocker";
+      # programs.lazydocker writes config.yml. The dotfiles copy is empty
+      # and linking the directory conflicts with that file.
       ".config/lazygit".source = "${inputs.dotfiles}/lazygit";
       ".config/qt5ct" = lib.mkIf (linuxDesktop && !zdesktopStyling) {
         source = "${inputs.dotfiles}/qt/qt5ct";
@@ -157,19 +158,21 @@ in {
     # release notes.
     stateVersion = "24.05"; # Please read the comment before changing.
 
-    # Old gens linked gtk/rofi as store directories. zdesktop and programs.rofi
-    # now write files inside those paths; unlink the dirs before HM tries to
-    # backup/replace files on a read-only store symlink.
-    activation.unpinZdesktopThemeDirs = lib.mkIf zdesktopStyling (
-      lib.hm.dag.entryBefore ["checkLinkTargets"] ''
-        for dir in gtk-3.0 gtk-4.0 rofi kvantum qt5ct qt6ct; do
-          path="${config.xdg.configHome}/$dir"
-          if [ -L "$path" ]; then
-            run rm -f "$path"
-          fi
-        done
-      ''
-    );
+    # Old gens linked these as store directories. Later modules write files
+    # inside them; unlink the dirs before HM tries to backup/replace files
+    # on a read-only store symlink.
+    activation.unpinStoreConfigDirs = lib.hm.dag.entryBefore ["checkLinkTargets"] ''
+      dirs="lazydocker"
+      ${lib.optionalString zdesktopStyling ''
+        dirs="$dirs gtk-3.0 gtk-4.0 rofi kvantum qt5ct qt6ct"
+      ''}
+      for dir in $dirs; do
+        path="${config.xdg.configHome}/$dir"
+        if [ -L "$path" ]; then
+          run rm -f "$path"
+        fi
+      done
+    '';
 
     # dotnet workload install expects a login user (not activate-as-root); darwin/remorse only (.NET MAUI).
     activation.dotnetMauiWorkloads =
